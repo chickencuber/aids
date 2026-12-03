@@ -11,9 +11,7 @@
 #define ROOT "/"
 #endif
 #ifndef AIDS_BUILD_COMPILER
-#if defined(_MSC_VER)
-#define AIDS_BUILD_COMPILER "cl.exe"
-#elif defined(__clang__)
+#if defined(__clang__)
 #define AIDS_BUILD_COMPILER "clang"
 #elif defined(__GNUC__)
 #define AIDS_BUILD_COMPILER "gcc"
@@ -37,13 +35,14 @@
 void _rebuild_yourself(const char* file, int argc, char** argv);
 bool needs_rebuild(const char* output, const char* sources[],
                    const char* deps[]);
-bool build(const char* cc, const char* output, const char* sources[], const char* deps[],
-           const char* flags[], int* error);
-#define build_cc(...) build(AIDS_BUILD_COMPILER,##__VA_ARGS__)
+bool build(const char* cc, const char* output, const char* sources[],
+           const char* deps[], const char* flags[], int* error);
+#define build_cc(...) build(AIDS_BUILD_COMPILER, ##__VA_ARGS__)
 #define rebuild_yourself(argc, argv) _rebuild_yourself(__FILE__, argc, argv);
 #endif
 
-//TASK(20261121-012748-833-n6-918ed967): add a system for flags that makes it cross platform
+// TASK(20261121-012748-833-n6-918ed967): add a system for flags that makes it
+// cross platform
 #ifdef AIDS_BUILD_IMPLEMENTATION
 #ifndef AIDS_BUILD_IMPLEMENTATION_H
 bool needs_rebuild(const char* output, const char* sources[],
@@ -76,8 +75,8 @@ bool needs_rebuild(const char* output, const char* sources[],
     return false;
 }
 
-bool build(const char* cc, const char* output, const char* sources[], const char* deps[],
-           const char* flags[], int* error) {
+bool build(const char* cc, const char* output, const char* sources[],
+           const char* deps[], const char* flags[], int* error) {
     if (!needs_rebuild(output, sources, deps))
         return false;
     auto alloc = &DEFAULT_ALLOCATOR;
@@ -93,7 +92,8 @@ bool build(const char* cc, const char* output, const char* sources[], const char
         command_arg_cstr(&cmd, flags[i]);
     }
     int e = command_run(&cmd);
-    if(error != NULL) *error = e;
+    if (error != NULL)
+        *error = e;
     command_destroy(&cmd);
     return true;
 }
@@ -112,10 +112,11 @@ void _rebuild_yourself(const char* file, int argc, char** argv) {
     int error;
     if (!build_cc(argv[0], SOURCES(file), DEPS(__FILE__), flags, &error))
         return;
-    if(error != 0) return;
+    if (error != 0)
+        return;
     auto alloc = &DEFAULT_ALLOCATOR;
     CommandBuilder run = command_create(alloc, argv[0]);
-    for(int i = 1; i < argc; i++) {
+    for (int i = 1; i < argc; i++) {
         command_arg_cstr(&run, argv[i]);
     }
     command_run(&run);
