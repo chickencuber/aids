@@ -12,7 +12,7 @@ typedef struct {
 IMPORT int file_stat(const char* path, FileInfo* info);
 IMPORT int directory_create(const char* path);
 IMPORT bool exists(const char* path);
-EXPORT int directory_remove(const char* path);
+IMPORT int directory_remove(const char* path);
 #endif /*AIDS_FS_H*/
 
 #ifdef AIDS_FS_IMPLEMENTATION
